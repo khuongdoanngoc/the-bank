@@ -1,0 +1,30 @@
+{
+    "name": "the-bank",
+    "version": "1.0.0",
+    "description": "Simple in-memory banking system with customers, manager, and transactions.",
+    "main": "src/index.js",
+    "scripts": {
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com/khuongdoanngoc/the-bank.git"
+    },
+    "keywords": [
+        "banking",
+        "test",
+        "oop",
+        "in-memory"
+    ],
+    "author": "DNK",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/khuongdoanngoc/the-bank/issues"
+    },
+    "homepage": "https://github.com/khuongdoanngoc/the-bank#readme",
+    "devDependencies": {
+        "jest": "^29.7.0"
+    }
+}
