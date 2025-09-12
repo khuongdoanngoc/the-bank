@@ -13,10 +13,7 @@ class CustomerRepositoryMock extends CustomerRepositoryInterface {
 
     async findById(customerId) {
         const customer = this.customers.get(customerId);
-        if (!customer) {
-            throw new CustomerNotFoundError(customerId);
-        }
-        return customer;
+        return customer || null; // Trả về null thay vì ném lỗi
     }
 
     async save(customer) {
@@ -27,7 +24,7 @@ class CustomerRepositoryMock extends CustomerRepositoryInterface {
     async updateBalance(customerId, newBalance) {
         const customer = this.customers.get(customerId);
         if (!customer) {
-            throw new CustomerNotFoundError(customerId);
+            return null; // Hoặc có thể trả về null ở đây cũng
         }
         customer.setBalance(newBalance);
     }

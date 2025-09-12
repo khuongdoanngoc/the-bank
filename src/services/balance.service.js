@@ -13,7 +13,7 @@ class BalanceService {
         if (!(customerRepository instanceof CustomerRepositoryInterface)) {
             throw new Error('Customer repository must implement CustomerRepositoryInterface');
         }
-
+    
         this.customerRepository = customerRepository;
         this.transactionService = transactionService;
         this.amountValidator = amountValidator || new AmountValidator();

@@ -204,6 +204,22 @@ describe('BalanceService', () => {
         });
     });
 
+    describe('getCustomerById', () => {
+        test('should return customer by id', async () => {
+            const customer = await balanceService.getCustomerById('CUST001');
+            expect(customer).toBeInstanceOf(Customer);
+            expect(customer.getId()).toBe('CUST001');
+            expect(customer.getName()).toBe('John Doe');
+            expect(customer.getBalance()).toBe(1000);
+            expect(customer.isCustomerActive()).toBe(true);
+            expect(customer.getCreatedAt()).toBeInstanceOf(Date);
+        });
+
+        test('should throw CustomerNotFoundError for non-existing customer', async () => {
+            await expect(balanceService.getCustomerById('NONEXISTENT')).rejects.toThrow(CustomerNotFoundError);
+        });
+    });
+
     describe('Integration scenarios', () => {
         test('should handle multiple deposits and withdrawals', async () => {
             // Initial balance: 1000

@@ -28,10 +28,7 @@ class TransactionRepositoryMock extends TransactionRepositoryInterface {
 
     async findById(transactionId) {
         const transaction = this.transactions.get(transactionId);
-        if (!transaction) {
-            throw new TransactionNotFoundError(transactionId);
-        }
-        return transaction;
+        return transaction || null;
     }
 
     // Test helper methods
