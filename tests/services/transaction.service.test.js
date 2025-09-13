@@ -41,7 +41,7 @@ describe('TransactionService', () => {
                 Transaction.TYPES.WITHDRAWAL,
                 -200,
                 800,
-                'Test withdrawal'
+                'Test withdrawal',
             );
 
             expect(transaction).toBeInstanceOf(Transaction);
@@ -57,19 +57,14 @@ describe('TransactionService', () => {
                 'CUST002',
                 Transaction.TYPES.DEPOSIT,
                 300,
-                1300
+                1300,
             );
 
             expect(transaction.getDescription()).toBe('');
         });
 
         test('should save transaction to repository', async () => {
-            await transactionService.createTransaction(
-                'CUST002',
-                Transaction.TYPES.DEPOSIT,
-                300,
-                1300
-            );
+            await transactionService.createTransaction('CUST002', Transaction.TYPES.DEPOSIT, 300, 1300);
 
             expect(transactionRepository.getTransactionCount()).toBe(2); // 1 existing + 1 new
         });
@@ -91,28 +86,23 @@ describe('TransactionService', () => {
         });
 
         test('should throw ValidationError for invalid customer ID - null', async () => {
-            await expect(transactionService.getCustomerTransactions(null))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getCustomerTransactions(null)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid customer ID - undefined', async () => {
-            await expect(transactionService.getCustomerTransactions(undefined))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getCustomerTransactions(undefined)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid customer ID - empty string', async () => {
-            await expect(transactionService.getCustomerTransactions(''))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getCustomerTransactions('')).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid customer ID - number', async () => {
-            await expect(transactionService.getCustomerTransactions(123))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getCustomerTransactions(123)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid customer ID - object', async () => {
-            await expect(transactionService.getCustomerTransactions({}))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getCustomerTransactions({})).rejects.toThrow(ValidationError);
         });
     });
 
@@ -139,10 +129,20 @@ describe('TransactionService', () => {
         test('should return transactions sorted by timestamp (latest first)', async () => {
             // Create transactions with slight delay to ensure different timestamps
             await new Promise(resolve => setTimeout(resolve, 1));
-            const transaction2 = await transactionService.createTransaction('CUST002', Transaction.TYPES.DEPOSIT, 200, 1200);
-            
+            const transaction2 = await transactionService.createTransaction(
+                'CUST002',
+                Transaction.TYPES.DEPOSIT,
+                200,
+                1200,
+            );
+
             await new Promise(resolve => setTimeout(resolve, 1));
-            const transaction3 = await transactionService.createTransaction('CUST003', Transaction.TYPES.WITHDRAWAL, -150, 850);
+            const transaction3 = await transactionService.createTransaction(
+                'CUST003',
+                Transaction.TYPES.WITHDRAWAL,
+                -150,
+                850,
+            );
 
             const transactions = await transactionService.getAllTransactions();
 
@@ -162,33 +162,29 @@ describe('TransactionService', () => {
         });
 
         test('should throw ValidationError for invalid transaction ID - null', async () => {
-            await expect(transactionService.getTransactionById(null))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getTransactionById(null)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid transaction ID - undefined', async () => {
-            await expect(transactionService.getTransactionById(undefined))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getTransactionById(undefined)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid transaction ID - empty string', async () => {
-            await expect(transactionService.getTransactionById(''))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getTransactionById('')).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid transaction ID - number', async () => {
-            await expect(transactionService.getTransactionById(123))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getTransactionById(123)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for invalid transaction ID - object', async () => {
-            await expect(transactionService.getTransactionById({}))
-                .rejects.toThrow(ValidationError);
+            await expect(transactionService.getTransactionById({})).rejects.toThrow(ValidationError);
         });
 
         test('should throw TransactionNotFoundError for non-existing transaction', async () => {
-            await expect(transactionService.getTransactionById('NONEXISTENT'))
-                .rejects.toThrow(TransactionNotFoundError);
+            await expect(transactionService.getTransactionById('NONEXISTENT')).rejects.toThrow(
+                TransactionNotFoundError,
+            );
         });
     });
 

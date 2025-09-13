@@ -26,7 +26,7 @@ describe('ManagerService', () => {
         const transaction1 = new Transaction('CUST001', Transaction.TYPES.DEPOSIT, 500, 1500);
         const transaction2 = new Transaction('CUST002', Transaction.TYPES.WITHDRAWAL, -200, 1800);
         const transaction3 = new Transaction('CUST001', Transaction.TYPES.TRANSFER_OUT, -100, 1400);
-        
+
         await transactionRepository.save(transaction1);
         await transactionRepository.save(transaction2);
         await transactionRepository.save(transaction3);

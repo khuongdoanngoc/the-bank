@@ -1,5 +1,8 @@
-const { InsufficientFundsError, InvalidAmountError, TransactionNotFoundError } = require('../../src/errors/banking.errors');
-
+const {
+    InsufficientFundsError,
+    InvalidAmountError,
+    TransactionNotFoundError,
+} = require('../../src/errors/banking.errors');
 
 describe('Banking Errors', () => {
     test('InsufficientFundsError with default message', () => {

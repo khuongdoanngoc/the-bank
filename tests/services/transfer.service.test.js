@@ -59,7 +59,7 @@ describe('TransferService', () => {
                 customerRepository,
                 transactionService,
                 customAmountValidator,
-                customBalanceValidator
+                customBalanceValidator,
             );
 
             expect(service.amountValidator).toBe(customAmountValidator);
@@ -121,8 +121,7 @@ describe('TransferService', () => {
         });
 
         test('should throw InsufficientFundsError when transfer exceeds balance', async () => {
-            await expect(transferService.transfer('FROM001', 'TO001', 1500))
-                .rejects.toThrow(InsufficientFundsError);
+            await expect(transferService.transfer('FROM001', 'TO001', 1500)).rejects.toThrow(InsufficientFundsError);
 
             // Verify balances unchanged
             const fromCustomer = await customerRepository.findById('FROM001');
@@ -132,23 +131,21 @@ describe('TransferService', () => {
         });
 
         test('should throw ValidationError for negative amount', async () => {
-            await expect(transferService.transfer('FROM001', 'TO001', -100))
-                .rejects.toThrow(ValidationError);
+            await expect(transferService.transfer('FROM001', 'TO001', -100)).rejects.toThrow(ValidationError);
         });
 
         test('should throw ValidationError for zero amount', async () => {
-            await expect(transferService.transfer('FROM001', 'TO001', 0))
-                .rejects.toThrow(ValidationError);
+            await expect(transferService.transfer('FROM001', 'TO001', 0)).rejects.toThrow(ValidationError);
         });
 
         test('should throw CustomerNotFoundError for non-existing from customer', async () => {
-            await expect(transferService.transfer('NONEXISTENT', 'TO001', 100))
-                .rejects.toThrow(CustomerNotFoundError);
+            await expect(transferService.transfer('NONEXISTENT', 'TO001', 100)).rejects.toThrow(CustomerNotFoundError);
         });
 
         test('should throw CustomerNotFoundError for non-existing to customer', async () => {
-            await expect(transferService.transfer('FROM001', 'NONEXISTENT', 100))
-                .rejects.toThrow(CustomerNotFoundError);
+            await expect(transferService.transfer('FROM001', 'NONEXISTENT', 100)).rejects.toThrow(
+                CustomerNotFoundError,
+            );
         });
 
         test('should handle decimal amounts correctly', async () => {
@@ -172,7 +169,7 @@ describe('TransferService', () => {
             expect(() => {
                 transferService.validateTransferInputs(null, 'TO001', 100);
             }).toThrow(ValidationError);
-            
+
             expect(() => {
                 transferService.validateTransferInputs(null, 'TO001', 100);
             }).toThrow('From customer ID is required and must be a string');
@@ -200,7 +197,7 @@ describe('TransferService', () => {
             expect(() => {
                 transferService.validateTransferInputs('FROM001', null, 100);
             }).toThrow(ValidationError);
-            
+
             expect(() => {
                 transferService.validateTransferInputs('FROM001', null, 100);
             }).toThrow('To customer ID is required and must be a string');
@@ -228,7 +225,7 @@ describe('TransferService', () => {
             expect(() => {
                 transferService.validateTransferInputs('SAME001', 'SAME001', 100);
             }).toThrow(ValidationError);
-            
+
             expect(() => {
                 transferService.validateTransferInputs('SAME001', 'SAME001', 100);
             }).toThrow('Cannot transfer to the same customer');
@@ -238,7 +235,7 @@ describe('TransferService', () => {
             expect(() => {
                 transferService.validateTransferInputs('FROM001', 'TO001', 'invalid');
             }).toThrow(ValidationError);
-            
+
             expect(() => {
                 transferService.validateTransferInputs('FROM001', 'TO001', 'invalid');
             }).toThrow('Transfer amount must be a positive number');
@@ -278,8 +275,7 @@ describe('TransferService', () => {
         });
 
         test('should throw CustomerNotFoundError for non-existing customer', async () => {
-            await expect(transferService.getCustomerById('NONEXISTENT'))
-                .rejects.toThrow(CustomerNotFoundError);
+            await expect(transferService.getCustomerById('NONEXISTENT')).rejects.toThrow(CustomerNotFoundError);
         });
     });
 
@@ -345,8 +341,7 @@ describe('TransferService', () => {
         });
 
         test('should prevent overdraft protection', async () => {
-            await expect(transferService.transfer('FROM001', 'TO001', 1000.01))
-                .rejects.toThrow(InsufficientFundsError);
+            await expect(transferService.transfer('FROM001', 'TO001', 1000.01)).rejects.toThrow(InsufficientFundsError);
 
             // Verify balances are unchanged
             const fromCustomer = await customerRepository.findById('FROM001');

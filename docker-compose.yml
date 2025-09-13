@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+    the-bank:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: the-bank
+        ports:
+            - '3000:3000'
+        volumes:
+            - .:/app
+        command: npm run test:menu
+        environment:
+            - NODE_ENV=development
+        networks:
+            - bank-network
+        stdin_open: true
+        tty: true
+
+networks:
+    bank-network:
+        driver: bridge
