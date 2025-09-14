@@ -154,7 +154,7 @@ History Request → TransactionService → TransactionRepository → Filter by C
 
 2. **Run with Docker Compose:**
    ```bash
-   docker compose up
+   docker compose run --rm the-bank
    ```
    
    This will:
